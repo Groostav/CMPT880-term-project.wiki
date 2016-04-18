@@ -6,7 +6,13 @@ Writing concurrency tests is enormously difficult: aside from the lack of expres
 
 ## Background ##
 
-[comment on discussion section
+In the discussion for intruder, the authors mentioned future work in using test generation schemes to drive intruder.
+
+> Obviously, the quality of the multi-threaded tests is dependent on the input sequential seed testsuite. For example, if the code pertaining to an atomicity violation is not covered by the sequential test, our approach will be unable to synthesize a multithreaded test. Apart from developing a manual sequential seed testsuite as described above, we can also generate these testsuites using automatic test generators [including randoop].
+
+We decided to explore the possibility of using randoop with intruder. Unfortunately we found that their use of randoop was both not documented and not obvious; at best its inclusion in their project was as a build-time switch, something that we dont have access to since we can only work with their included binaries.
+
+Given this, we wanted to see what would be required to create an end-to-end atomicity detection and test-generation scheme, given only the binaries for 
 
 ### Randoop ###
 
@@ -25,12 +31,18 @@ Our initial strategy was to simply execute randoop on the libraries from [**Intr
 ```sh
 for testFramework in $intruder_table5
   randoopTests = randoop --input $testFramework
-  compiledRandoopTests = javac $randoopTests
+  adaptedTests = adapter --input $randoopTests
+  compiledRandoopTests = javac $adaptedTests
   intruderReport = intruder --input $compiledRandoopTests
   echo $intruderReport >> summary.txt
 ```
 
-[things that needed to be done to make that happen: an adapter between randoop and intruder, dependency management, build-system wet-work. ]
+To accomplish this, we would need to:
+- create a script to run the above code
+- write an adapter, which we named porter, to convert the output from randoop to an input 
+- configured javac to handle the various depenencies at the various stages of compilation
+
+The above code is implemented in [runner.sh](https://github.com/Groostav/CMPT880-term-project/blob/master/runner.sh)
 
 ### Porter ###
 The single biggest technical obstacle to driving intruder with randoop generated tests was that Randoop expects the results to be driven by JUnit and Intruder expects to have a single static `main` entry point. Unfortunately because of the analsysis strategy of intruder we were afraid that we might see artifacts if we simply wrote a `main` method wrapping the JUnit API to drive the tests created by randoop. To overcome this we wrote a small java utility `porter` that generates a `main` method wrapping target `junit` test methods created by randoop.
@@ -74,7 +86,9 @@ All of the bugs we identified intruder as detecting related to failure to proper
 ## References ##
 
 [proposal: https://l.facebook.com/l.php?u=https%3A%2F%2Fcdn.fbsbx.com%2Fhphotos-xfa1%2Fv%2Ft59.2708-21%2F12726113_10153429612116046_1992673929_n.docx%2FProposal.docx%3Foh%3D2d09b7192c51c06c4a49e0c281492cf5%26oe%3D57168EBE%26dl%3D1&h=WAQH8u-0Q]
+
 [intruder: http://drona.csa.iisc.ernet.in/~muralikrishna/publications/fse15.pdf]
+
 [randoop: http://homes.cs.washington.edu/~mernst/pubs/feedback-testgen-icse2007.pdf] 
 
 
