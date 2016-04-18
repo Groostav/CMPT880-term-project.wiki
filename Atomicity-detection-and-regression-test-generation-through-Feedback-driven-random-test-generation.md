@@ -1,5 +1,3 @@
-# Atomicity detection and regression test generation through Feedback driven random test generation #
-
 ## Abstract ##
 Writing concurrency tests is enormously difficult: aside from the lack of expressiveness around parallelism and concurrency in popular testing frameworks, finding and laying-out the setup required to push a program into a state where it may violate atomicity rules is difficult. This makes automated generation of such tests very attractive. [punchline: we need to drive intruder with randoop!]
 
