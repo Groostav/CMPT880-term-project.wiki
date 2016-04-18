@@ -23,7 +23,7 @@ One of the key insites of the intruder project is that given a set of tests that
 Our initial strategy was to simply execute randoop on the libraries from [**Intruder table 5**], and pipe the results from randoop into intruder
 
 ```sh
-for testFramework in Colt-DynamicBin1D OpenJdk-StringBuffer #...
+for testFramework in $intruder_table5
   randoopTests = randoop --input $testFramework
   compiledRandoopTests = javac $randoopTests
   intruderReport = intruder --input $compiledRandoopTests
