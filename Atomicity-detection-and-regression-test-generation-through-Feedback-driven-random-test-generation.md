@@ -123,11 +123,13 @@ Given this, we wanted to see what would be required to create an end-to-end atom
 
 [randoops goal; reasonably wide adoption]
 
-
 ### Intruder ###
 
-[intruder -- mention that we didn't run down the quality of the atomicity violations themselves. Ultimately we took their number of 'violations' as final even if they didn't result in a bug.]
-One of the key insites of the intruder project is that given a set of tests that directly and minimally reproduce the access patterns for a particular object under test, many of the complexities associated with detecting atomicity problems from scratch disappear. 
+[Summary of intruder]
+
+[intruders analysis of tests, discovery of atomicity violations]
+
+[things?]
 
 ## Implementation ##
 
@@ -152,7 +154,7 @@ The above script to run is implemented in [runner.sh](https://github.com/Groosta
 
 The single biggest technical obstacle to driving intruder with randoop generated tests was that Randoop expects the results to be driven by JUnit and Intruder expects to have a single static `main` entry point. Unfortunately because of the analsysis strategy of intruder we were afraid that we might see artifacts if we simply wrote a `main` method wrapping the JUnit API to drive the tests created by randoop. To overcome this we wrote a small java utility `porter` that generates a `main` method wrapping target `junit` test methods created by randoop.
 
-The next problem would be to ensure that the targeted component for test and its dependencies were available as necessary. Unfortunately this prooved to be consistently difficult, as we couldn't find a single solution to manage dependencies for all of the target test suites. 
+The next problem would be to ensure that the targeted component for test and its dependencies were available as necessary. This prooved to be consistently difficult, as we couldn't find a single solution to manage dependencies for all of the target test suites. 
 
 Finally we needed to catalog the discovered violations, and map them to defects. This also prooved very difficult as we quickly realized you had to have more knowledge about the tested frameworks than any of us had to come to any educated conclusions about the results from intruder. Thus we ignored this step for the bulk of our testing instead simply focusing on the count of defects discovered in the various testing schemes. 
 
