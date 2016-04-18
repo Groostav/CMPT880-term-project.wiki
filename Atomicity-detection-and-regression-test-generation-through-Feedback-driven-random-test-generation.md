@@ -1,3 +1,5 @@
+_-- Geoff groos, Vivekumar Patel, Rafael Bradley_
+
 ## Abstract ##
 Writing concurrency tests is enormously difficult: aside from the lack of expressiveness around parallelism and concurrency in popular testing frameworks, finding and laying-out the setup required to push a program into a state where it may violate atomicity rules is difficult. This makes a completely automated detection and generation-of-tests scheme for such a problem very attractive. 
 
