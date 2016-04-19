@@ -7,11 +7,11 @@ Writing concurrency tests is enormously difficult: aside from the lack of expres
 
 ## Introduction ##
 
-Writing tests that assert on the correct use of locks, monitors, immutable objects and thread-confinement is vary difficult. 
+Writing tests that assert on the correct use of locks, monitors, immutable objects and thread-confinement is very difficult. 
 
 Below are two tests against the same component:
 
-- The first is a test that attempts to assert that a the component under test adequately implements a particular piece of functionality. Notice the brevity.
+- The first is a test that attempts to assert that the component under test adequately implements a particular piece of functionality. Notice the brevity.
 - The second is a test that attempts to assert that that same code works given a specific --previously problematic-- interleaving of two methods. Notice the length and increased complexity of the code. 
 
 ```Java
@@ -99,15 +99,15 @@ Below are two tests against the same component:
 }
 ```
 
-Such tests require a significant amount of time to write and consist of more complex constructs than even the code they're trying to test. Such difficulty and complexity has lead to a number of researchers investigating the possibility of leveraging dynamic code analysis to programmatically find the errors the above test is seeking, given a minimal driver. 
+Such tests require a significant amount of time to write and consist of more complex constructs than even the code they're trying to test. Such difficulty and complexity has led to a number of researchers investigating the possibility of leveraging dynamic code analysis to programmatically find the errors the above test is seeking, given a minimal driver. 
 
-Enter Intruder [Samak & Ramanathan], a tool that attempts to augment a traditional functional testing suite with atomicity violation detection and a system to generate tests that push a particular class into a state wherein it is likely to encounter a failure pertaining to the atomicity of its data. This tool dynamically analysis an _existing_ set of functional tests, inspecting those tests access patterns in an attempt to find atomicity violations. Such a tool enables substantially better testing of the concurrency properties of a given class, but can require an extensive set of existing functional tests to be effective. Further, functional tests have their own set of biases and may not accurately reflect the actual use of the class in production, meaning using existing test suites may not enable Intruder to reveal all concurrency problems in a class.
+Enter Intruder, a tool that attempts to augment a traditional functional testing suite with atomicity violation detection and a system to generate tests that push a particular class into a state wherein it is likely to encounter a failure pertaining to the atomicity of its data. This tool dynamically analyses an _existing_ set of functional tests, inspecting those tests access patterns in an attempt to find atomicity violations. Such a tool enables substantially better testing of the concurrency properties of a given class, but can require an extensive set of existing functional tests to be effective. Further, functional tests have their own set of biases and may not accurately reflect the actual use of the class in production, meaning using existing test suites may not enable Intruder to reveal all concurrency problems in a class.
 
-Thus it would be very desirable to use a tool like Randoop to generate a set of tests for use with Intruder. Using randoop in this role allows a programmer to very quickly generate a suite of tests that covers many (or all) of the public methods on a class and _likely_ emulate the kinds of uses the class under test is likely to see in production. These uses will reproduce access patterns for Intruder to analyse.
+Thus it would be very desirable to use a tool like Randoop to generate a set of tests for use with Intruder. Using Randoop in this role allows a programmer to very quickly generate a suite of tests that covers many (or all) of the public methods on a class and _likely_ emulate the kinds of uses the class under test is likely to see in production. These uses will reproduce access patterns for Intruder to analyse.
 
 Our goal is to use Randoop as a front end functional-test-generation scheme for Intruder, so that:
-- such a tool can be run without any existing tests, given only the class or jar files of the component under test and
-- such a tool avoids the bias of existing functional tests, testing _possible_ access patterns rather than only those thought of by the author of the functional tests.  
+- the tool can be run without any existing tests, given only the class or jar files of the component under test and
+- the tool avoids the bias of existing functional tests, testing _possible_ access patterns rather than only those thought of by the author of the functional tests.  
 
 ## Background ##
 
@@ -115,13 +115,13 @@ In the discussion for Intruder, the authors mentioned future work in using test 
 
 > Obviously, the quality of the multi-threaded tests is dependent on the input sequential seed testsuite. For example, if the code pertaining to an atomicity violation is not covered by the sequential test, our approach will be unable to synthesize a multithreaded test. Apart from developing a manual sequential seed testsuite as described above, we can also generate these testsuites using automatic test generators [including randoop].
 
-We decided to explore the use of Randoop with Intruder. Unfortunately we found that the way they use Randoop was both not documented and not obvious; at best its inclusion in their project was as a build-time switch, something that we dont have access to since we can only work with their included binaries.
+We decided to explore the use of Randoop with Intruder. Unfortunately we found that the way they use Randoop was both not documented and not obvious; at best its inclusion in their project was as a build-time switch, something that we don't have access to since we can only work with their included binaries.
 
 Given this, we wanted to see what would be required to create an end-to-end atomicity detection and test-generation scheme, given only the binaries for 
 
 ### Randoop ###
 
-Randoop was concieved by Carlos Pacheco and Michael D. Ernst in 2005, and has since been adopted by several people at Microsoft and developed into a mature and well-used tool. Its ability to very quickly generate a large set of reasonably high quality tests makes it attractive for those looking to write tests against an extensive API or object. Randoop uses an iterative process to build a sequence of method calls on an objects public interface, not unlike those the object is likely to see in production. Then, it iterates on the results and tries to re-use them in order to invoke more complex sequences that uses different sets of method calls. This approach has led developers to reveal unknown issues even in extensively used libraries such as Oracle JDK.
+Randoop was conceived by Carlos Pacheco and Michael D. Ernst in 2005, and has since been adopted by several people at Microsoft and developed into a mature and well-used tool. Its ability to very quickly generate a large set of reasonably high quality tests makes it attractive for those looking to write tests against an extensive API or object. Randoop uses an iterative process to build a sequence of method calls on an objects public interface, not unlike those the object is likely to see in production. Then, it iterates on the results and tries to re-use them in order to invoke more complex sequences that uses different sets of method calls. This approach has led developers to reveal unknown issues even in extensively used libraries such as Oracle JDK.
 
 We use Randoop because it quickly generates a reasonably comprehensive set of tests (regression tests in this case) which can be used to drive Intruder and, therefore, find concurrency issues with little to no human intervention. Because the strategy of intruder is to build sequences of public method calls, it is likely to expose access patterns used by users of the code under test.
 
@@ -138,17 +138,17 @@ class POJO{
 }
 ```
 
-In such a case it is possible that two calls to incrementX() on different threads clobber each other, resulting in each thread reading the same value of `x`, and writing back that value of `x` incremented once, meaning that despite two different calls to incrementX() returning, `x`'s value only goes up by one, not two as would be expected. Modifying `incrementX()` to acquire a monitor-lock with synchronization, by replacing the signature with `public synchronized void incrementX()` would suffice in this example because the method does not take any arguments and does not read from any external sources. However, if the amount x was incremented was dependent on an argument or a constructor-supplied field, this level of locking would likely be insufficient, as it would not prevent another thread from modifying the dependant. These kinds of atomicity violations are the ones Intruder targets.
+In such a case it is possible that two calls to `incrementX()` on different threads clobber each other, resulting in each thread reading the same value of `x`, and writing back that value of `x` incremented once, meaning that despite two different calls to `incrementX()` returning, `x`'s value only goes up by one, not two as would be expected. Modifying `incrementX()` to acquire a monitor-lock with synchronization, by replacing the signature with `public synchronized void incrementX()` would suffice in this example because the method does not take any arguments and does not read from any external sources. However, if the amount `x` was incremented was dependent on an argument or a constructor-supplied field, this level of locking would likely be insufficient, as it would not prevent another thread from modifying the dependant. These kinds of atomicity violations are the ones Intruder targets.
 
 Intruder attempts to discover possible problematic methods and method-arguments by instrumenting code loaded by a supplied test suite (--which contains the code under test). This instrumentation carefully tracks the sequence of field accesses and mutations, and what locks were acquired during any one action. 
 
 Because Intruder's model does not include timings or tracking of concurrency primitives (such as threads and executors), a large class of problems are not directly detected by it, such as race conditions and deadlock. Even for problems directly relating to field access and mutation, because of limitations relating to tracking of particular instances and the reliance on a driver to properly induce the problematic states, Intruder is by no means a complete system for discovering problems. However, for the large class of problems around staleness of data, assuming a test suite can adequately represent the majority of access patterns to their tested objects, Intruder is effective at finding atomicity violations. 
 
-Intruder generates a suite of multithreaded tests to proove the presence of atomicity violations with a tool called CTrigger. The generated multithreaded tests are not traditional in a red-bar-green-bar sense, as they must themselves be analysed with a tool to reveal defects, thus the usefulness of the tests generated by Intruder is limited. However, by building CTrigger into the Intruder runtime, setting the flag `CTRIGGER` to `ON` will cause Intruder to generate a text-based summary of the atomicity violations it detects, at the expense of significantly more time to run., 
+Intruder generates a suite of multithreaded tests to prove the presence of atomicity violations with a tool called CTrigger. The generated multithreaded tests are not traditional in a red-bar-green-bar sense, as they must themselves be analysed with a tool to reveal defects, thus the usefulness of the tests generated by Intruder is limited. However, by building CTrigger into the Intruder runtime, setting the flag `CTRIGGER` to `ON` will cause Intruder to generate a text-based summary of the atomicity violations it detects, at the expense of significantly more time to run., 
 
 ## Implementation ##
 
-Our initial strategy was to simply execute Randoop on the libraries from Intruder's Table 5 (below), and pipe the results from randoop into intruder
+Our initial strategy was to simply execute Randoop on the libraries from Intruder's Table 5 (below), and pipe the results from Randoop into Intruder
 
 _Intruder Table 5: Benchmark Information_
 
@@ -177,11 +177,11 @@ for testFramework in $intruder_table5
 
 To accomplish this, we would need to:
 - create a script to run the above code
-- write an adapter, which we named porter, to convert the output from randoop to an input 
-- configured javac to handle the various dependencies at the various stages of compilation
-- find matching atomicity violations detected by randoop and the existing functional test scheme, map violations to defects. 
+- write an adapter, which we named porter, to convert the output from Randoop to an input 
+- configured `javac` to handle the various dependencies at the various stages of compilation
+- find matching atomicity violations detected by Randoop and the existing functional test scheme, map violations to defects. 
 
-A complete implementation of this script can be found in [runner.sh](https://github.com/Groostav/CMPT880-term-project/blob/master/runner.sh)]
+A complete implementation of this script can be found in [runner.sh](https://github.com/Groostav/CMPT880-term-project/blob/master/runner.sh)
 
 The single biggest technical obstacle to driving Intruder with Randoop generated tests is that Randoop expects the results to be driven by JUnit and Intruder expects to have a single static `main` entry point. Unfortunately because of the analysis strategy of intruder we were afraid that we might see artifacts if we simply wrote a `main` method wrapping the JUnit API to drive the tests created by Randoop. To overcome this we wrote a small Java utility, `porter`, that generates a `main` method wrapping target JUnit test methods created by Randoop.
 
@@ -200,13 +200,13 @@ Our experiments were performed on an Kubuntu 15.10 dual-core 2Ghz virtual machin
 Using our script in conjunction with manually downloading and configuring dependencies, we were able to execute 
 Randoop and Intruder on 2 of the 9 records in Intruder Table 5. 
 
-Despite a number of attempts we were unable to download find, configure, and build all of tests specified in Intruder Table 5. Finding the correct version of a library, the correct version of the JVM to go with that library, all of each libraries dependencies, the build systems required by each library, and so on overwhelemd us. With more time and deeper integration with a dependency management tool, we likely would be able to find more success.
+Despite a number of attempts we were unable to download find, configure, and build all of tests specified in Intruder Table 5. Finding the correct version of a library, the correct version of the JVM to go with that library, all of each libraries dependencies, the build systems required by each library, and so on overwhelmed us. With more time and deeper integration with a dependency management tool, we likely would be able to find more success.
 
 As an alternative, and to establish a baseline, Intruder includes a number of simple but illustrative functional tests. As a proof-of-concept for our system we re-tooled to emphasize running these tests. Our method was consistent with Intruder’s original results where no atomicity violations were found in the baseline tests: Intruder-functional-test-1, 3, 5, 9, 10, 11, 12 and 13. However, a higher execution time was observed due to the increased complexity of the test cases generated by Randoop.
 
 Table 1 shows a comparison between the results obtained using hand-crafted test cases and the results obtained using our automated framework to obtain the test cases. All tests were run with CTRIGGER on.
 
-_Table 1: A comparison of randoop-driven intruder and manually-written-test drivin intruder_
+_Table 1: A comparison of Randoop-driven Intruder and manually-written-test-driven Intruder_
 
 > **Legend**
 > - a: the intruder execution time in milliseconds. 
@@ -238,20 +238,21 @@ We also compared the functionality on two of the benchmark provided by Intruder.
 											 
 ## Conclusion ##
 
-From our work we found the need for automatically generated test cases, especially feedback-directed random test generation in this experiment, to detect atomicity violations using Intruder in thread-safe libraries and components. We designed an approach that is less time consuming than the actual case in which the sequential test cases are generated manually. We synthesized a tool call `porter` and tested several small programs with and without bugs and two real world libraries using it. For all but one of those cases, our approach finds at least one of the the underlying concurrency bugs. However, our approach generated more duplicates than the one described in Intruder because of several calls to same function. 
+From our work we found the need for automatically generated test cases, especially feedback-directed random test generation in this experiment, to detect atomicity violations using Intruder in thread-safe libraries and components. We designed an approach that is less time consuming than the actual case in which the sequential test cases are generated manually. We synthesized a tool call `porter` and tested several small programs with and without bugs and two real world libraries using it. For all but one of those cases, our approach finds at least one of the underlying concurrency bugs. However, our approach generated more duplicates than the one described in Intruder because of several calls to same function. 
 
 To conclude we can say that the approach described in the current paper will be more useful in case when the tester doesn’t know the underlying implementation and details about the library to be tested, but will also require substantially more development time. We hope that this system could represent a useful step in automation of concurrency bug detection.
 
 ### Note about detected bugs ###
 
-The bugs intruder detected related to failure in the scope of the locks and monitors acquired by components under test. In the Motivation section for Indruder, Intruder Figure 1 requires the use of the mutable collection variables that are not sufficiently synchronized. This can be solved with a more elaborate use of locks or use of immutable data structures. 
+The bugs intruder detected related to failure in the scope of the locks and monitors acquired by components under test. In the Motivation section for Intruder (Intruder Figure 1) requires the use of the mutable collection variables that are not sufficiently synchronized. This can be solved with a more elaborate use of locks or use of immutable data structures. 
 
 _Intruder Figure 1: Motivating example_
 
-```Java
+```
 DynamicBin1D.java:
 ------------------
-
+```
+```Java
 synchronized DynamicBin1D sampleBootstrap(DynamicBin1D other, ..., BinBinFunction1D function) {
 // since "resamples" can be quite large, we care about performance and memory
   int maxCapacity = 1000;
@@ -283,9 +284,12 @@ synchronized void sample(int n, boolean withReplacement, ...) {
 synchronized void clear() {
   if (this.elements != null) this.elements.clear();
 }
-
+```
+```
 DoubleArrayList.java:
 ---------------------
+```
+```Java
 /* You should only use this method when you are absolutely sure that the index is without bounds.*/
 public double getQuick(int index){
   return elements[index];
@@ -307,7 +311,7 @@ This problem can also be trivially solved by use of an immutable and persistent 
 
 ## References ##
 
-[proposal](https://github.com/Groostav/CMPT880-term-project/blob/master/project%20proposal.pdf)
+[Project Proposal](https://github.com/Groostav/CMPT880-term-project/blob/master/project%20proposal.pdf)
 
 [Intruder](http://drona.csa.iisc.ernet.in/~muralikrishna/publications/fse15.pdf) Samak, M., & Ramanathan, M. K. 
 Synthesizing Tests for Detecting Atomicity Violations. Bergamo, Italy: ESEC/FSE 2015.
