@@ -127,11 +127,9 @@ Randoop was concieved by Carlos Pacheco and Michael D. Ernst in 2005, and has si
 
 ### Intruder ###
 
-Those access patterns are critical to the functionality of Intruder; Intruder is a tool that analyzes existing test suites to discover (and generate tests that most obviously reproduce) violations of presumed atomic properties of objects. 
+Those access patterns are critical to the functionality of Intruder; Intruder is a tool that analyzes existing test suites to discover violations of presumed atomic properties of objects. These atomic properties include things 
 
-[intruders analysis of tests, discovery of atomicity violations]
-
-[things?]
+Intruder uses a modified version of CTrigger
 
 ## Implementation ##
 
@@ -210,6 +208,8 @@ The bugs intruder detected related to failure in the scope of the locks and moni
 [intruder: http://drona.csa.iisc.ernet.in/~muralikrishna/publications/fse15.pdf]
 
 [randoop: http://homes.cs.washington.edu/~mernst/pubs/feedback-testgen-icse2007.pdf] 
+
+[ctrigger: https://web.stanford.edu/class/cs240/old/sp2014/readings/asplos092-zhou.pdf]
 
 
 											 
