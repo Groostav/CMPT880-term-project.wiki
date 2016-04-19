@@ -167,6 +167,11 @@ To accomplish this, we would need to:
 
 The above script to run is implemented in [runner.sh](https://github.com/Groostav/CMPT880-term-project/blob/master/runner.sh)
 
+The resulting flow is described in figure 1
+
+_Figure 1: augmented architecture of Intruder with Randoop and Porter_
+![Augmented architecture of Intruder with Randoop and Porter](https://raw.githubusercontent.com/Groostav/CMPT880-term-project/master/Figure%201.png)
+
 The single biggest technical obstacle to driving intruder with randoop generated tests was that Randoop expects the results to be driven by JUnit and Intruder expects to have a single static `main` entry point. Unfortunately because of the analsysis strategy of intruder we were afraid that we might see artifacts if we simply wrote a `main` method wrapping the JUnit API to drive the tests created by randoop. To overcome this we wrote a small java utility `porter` that generates a `main` method wrapping target `junit` test methods created by randoop.
 
 The next problem would be to ensure that the targeted component for test and its dependencies were available as necessary. This prooved to be consistently difficult, as we couldn't find a single solution to manage dependencies for all of the target test suites. 
