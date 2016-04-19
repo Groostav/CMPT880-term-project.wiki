@@ -101,7 +101,7 @@ Below are two tests against the same component:
 
 Such tests require a significant amount of time to write and consist of more complex constructs than even the code they're trying to test. Such difficulty and complexity has lead to a number of researchers investiating the possibility of leveraging dynamic code analysis to programmatically find the errors the above test is seeking, given a minimal driver. 
 
-Enter Intruder [Samak & Ramanathan], a tool that attempts to augment a traditional functional testing suite with atomicity violation detection and a system to generate tests that push a particular class into a state wherein it is likely to encounter a failure pretaining to the atomicity of its data. This tool dynamically analysis an _existing_ set of functional tests, inspecting those tests access patterns in an attempt to find atomicity violations. Such a tool enables substantially better testing of the concurrency properties of a given class, but can require an extensive set of existing functional tests to be effective. Further, functional tests have their own set of biases and may not accurately reflect the actual use of the class in production, meaning using existing test suites may not enable Intruder to reveal all concurrency problems in a class.
+Enter Intruder [Samak & Ramanathan], a tool that attempts to augment a traditional functional testing suite with atomicity violation detection and a system to generate tests that push a particular class into a state wherein it is likely to encounter a failure pertaining to the atomicity of its data. This tool dynamically analysis an _existing_ set of functional tests, inspecting those tests access patterns in an attempt to find atomicity violations. Such a tool enables substantially better testing of the concurrency properties of a given class, but can require an extensive set of existing functional tests to be effective. Further, functional tests have their own set of biases and may not accurately reflect the actual use of the class in production, meaning using existing test suites may not enable Intruder to reveal all concurrency problems in a class.
 
 Thus it would be very desirable to [Randoop]
 
@@ -121,11 +121,13 @@ Given this, we wanted to see what would be required to create an end-to-end atom
 
 ### Randoop ###
 
-[randoops goal; reasonably wide adoption]
+Randoop was concieved by Carlos Pacheco and Michael D. Ernst in 2005, and has since been adopted by several people at Microsoft and developed into a mature well used tool. Its ability to very quickly generate a large set of reasonably high quality tests makes it attractive for those looking to write tests against an extensive API or object. Randoop uses an iterative process to build... [quick summary of how randoop builds sequences]
+
+[summary of why randoop will likely generate human-similar access patterns against objects under test]
 
 ### Intruder ###
 
-[Summary of intruder]
+Those access patterns are critical to the functionality of Intruder; Intruder is a tool that analyzes existing test suites to discover (and generate tests that most obviously reproduce) violations of presumed atomic properties of objects. 
 
 [intruders analysis of tests, discovery of atomicity violations]
 
