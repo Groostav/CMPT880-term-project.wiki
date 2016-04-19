@@ -180,8 +180,7 @@ Ttable 1 shows a comparison between the results obtained using hand-crafted test
 
 _Table 1:_
 
-Test                           | Manually-Written | Randoop
-                               | [a, b, c]        | [a, b, c] 
+Test                           | Manually-Written (time in ms, generated-multithreaded tests, atomicity violation count) | Randoop (time in ms, generated-multithreaded tests, atomicity violation count)
 ----                           | --------         | -------
 intruder-funcitonal-test-1     | 0                | 0
 intruder-funcitonal-test-2     | 1949, 1, 1       | ERROR while running intruder
