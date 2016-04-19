@@ -193,6 +193,9 @@ Batik, `CompositeGraphicsNode` | 35959,  7,  47 | 21441, 10, 7
 
 [Combining systems like this requires a huge amount of build-system wet-work] 
 
+Conclusion
+From this project, we motivate the need of automatically generated test cases, especially feedback-directed random test generation in this experiment, to detect atomicity violations using INTRUDER in thread-safe libraries and components. We designed an approach that is less time consuming than the actual case in which the sequential test cases are generated manually. We synthesized a tool call PORTER and tested several small programs with and without bugs and two real world libraries using it. Most of the cases, our approach finds the underlying concurrency bug. However, our approach generated more duplicates than the one described in INTRUDER because of several calls to same function. To conclude we can say that the approach described in the current paper will be more useful in case when the tester doesn’t know the underlying implementation and details about the library to be tested.
+
 ### Resulting set of guidelines
 
 The bugs intruder detected related to failure in the scope of the locks and monitors acquired by components under test. In the Motivation section for Indruder, Figure 1 [**intruder**] requires the use of the mutable collection variables that are not sufficiently synchronized. This can be solved with a more elaborate use of locks or use of immutable data structures. 
