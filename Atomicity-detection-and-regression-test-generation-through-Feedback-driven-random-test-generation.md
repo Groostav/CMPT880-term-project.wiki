@@ -183,12 +183,12 @@ _Table 1:_
 Test                           | Manually-Written (a, b, c) | Randoop (a, b, c)
 ----                           | --------         | -------
 intruder-funcitonal-test-1     | 0                | 0
-intruder-funcitonal-test-2     | 1949, 1, 1       | ERROR while running intruder
+intruder-funcitonal-test-2     | 1949, 1, 1       | _error while running intruder_
 intruder-funcitonal-test-3     | 0,               | 0
 intruder-funcitonal-test-4     | 1838, 1, 3       | 2321, 2, 5
 intruder-funcitonal-test-5     | 0                | 0
 intruder-funcitonal-test-6     | 2216, 1, 1       | 2791, 1, 1
-intruder-funcitonal-test-7     | 2504, 1, 1       | Randoop Unable to Generate Test
+intruder-funcitonal-test-7     | 2504, 1, 1       | _Randoop Unable to Generate Test_
 intruder-funcitonal-test-8     | 2633, 1, 1       | 3242, 1, 0
 intruder-funcitonal-test-9     | 0                | 0
 intruder-funcitonal-test-10    | 0                | 0
