@@ -216,7 +216,7 @@ _Table 1: A comparison of Randoop-driven Intruder and manually-written-test-driv
 > Test                           | Manually-Written (a, b, c) | Randoop (a, b, c)
 > ----                           | --------         | -------
 > intruder-funcitonal-test-1     | 0                | 0
-> intruder-funcitonal-test-2     | 1949, 1, 1       | _error while running intruder_
+> intruder-funcitonal-test-2     | 1949, 1, 1       | _Randoop Unable to Generate Test_
 > intruder-funcitonal-test-3     | 0,               | 0
 > intruder-funcitonal-test-4     | 1838, 1, 3       | 2321, 2, 5
 > intruder-funcitonal-test-5     | 0                | 0
